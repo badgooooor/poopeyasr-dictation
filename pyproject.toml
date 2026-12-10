@@ -1,0 +1,10 @@
+[project]
+name = "poopeyasr-cc-dictation"
+version = "0.1.0"
+description = "Hold-to-talk Thai/English dictation for macOS using Paxa PoopeyASR"
+requires-python = ">=3.10"
+dependencies = [
+    "paxa-poopeyasr",
+    "sounddevice",
+    "pynput",
+]
