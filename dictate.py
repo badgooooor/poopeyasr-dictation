@@ -62,7 +62,7 @@ class Dictation:
             callback=lambda data, frames, t, status: self.pieces.put(data[:, 0].copy()),
         )
         self.mic.start()
-        print("🎙  listening…", flush=True)
+        print("listening…", flush=True)
 
     def on_release(self, key) -> None:
         if key != self.hotkey or self.mic is None:
@@ -73,7 +73,7 @@ class Dictation:
         self.pieces.put(END_OF_SPEECH)
 
     def transcribe(self, pieces: queue.Queue) -> None:
-        stream = self.model.stream(boost=self.boost) if self.boost else self.model.stream()
+        stream = self.model.stream(boost=self.boost or None)
         while (piece := pieces.get()) is not END_OF_SPEECH:
             stream.feed(piece)
         text = stream.finish()["text"].strip()
@@ -86,11 +86,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Hold a key, speak Thai or English, release to paste.")
     parser.add_argument("--key", default="alt_r", help="pynput Key name to hold (default: alt_r = right Option)")
     parser.add_argument("--boost", type=Path, default=Path(__file__).with_name("boost.txt"))
-    parser.add_argument("--weights", default="int8", choices=["int8", "fp32"])
     args = parser.parse_args()
 
     print("Loading Paxa PoopeyASR…", flush=True)
-    model = poopeyasr.load(weights=args.weights)
+    model = poopeyasr.load(weights="int8")
     boost = load_boost_words(args.boost)
     dictation = Dictation(model, boost, getattr(keyboard.Key, args.key))
     print(f"Ready. Hold {args.key} to talk. Boost words: {len(boost)}. Ctrl-C to quit.", flush=True)
