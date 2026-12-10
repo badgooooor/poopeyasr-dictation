@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-import poopeyasr
+import asr
 from pynput import keyboard
 
 from dictate import Dictation
@@ -20,7 +20,7 @@ def main() -> None:
     args = parser.parse_args()
 
     print("Loading Paxa PoopeyASR…", flush=True)
-    model = poopeyasr.load(weights="int8")
+    model = asr.load()
     boost = load_boost_words(args.boost)
     dictation = Dictation(model, boost, getattr(keyboard.Key, args.key))
     print(f"Ready. Hold {args.key} to talk. Boost words: {len(boost)}. Ctrl-C to quit.", flush=True)

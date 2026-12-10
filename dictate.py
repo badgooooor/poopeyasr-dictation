@@ -1,7 +1,7 @@
 import queue
 import threading
 
-import poopeyasr
+import asr
 import sounddevice as sd
 from pynput import keyboard
 
@@ -27,7 +27,7 @@ class Dictation:
         self.worker = threading.Thread(target=self.transcribe, args=(self.pieces,), daemon=True)
         self.worker.start()
         self.mic = sd.InputStream(
-            samplerate=poopeyasr.SR,
+            samplerate=asr.SR,
             channels=1,
             dtype="float32",
             blocksize=1600,
