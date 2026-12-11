@@ -19,8 +19,8 @@ Hold-to-talk Thai/English dictation for macOS, using
 ## Run
 
 ```bash
-uv run dictate.py              # hold Right ⌥, speak, release → text pasted
-uv run dictate.py --key ctrl_r # different hotkey
+uv run main.py              # hold Right ⌥, speak, release → text pasted
+uv run main.py --key ctrl_r # different hotkey
 ```
 
 Add names/terms to `boost.txt`, one per line.
