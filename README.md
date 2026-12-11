@@ -1,6 +1,6 @@
-# poopeyasr-cc-dictation
+# poopeyasr-dictation
 
-Hold-to-talk Thai/English dictation for macOS (Claude Code or any app), using
+Hold-to-talk Thai/English dictation for macOS, using
 [Paxa PoopeyASR by Paxa Labs](https://huggingface.co/paxalabs/paxa-poopeyasr-50m).
 
 ## Pre-requisite
